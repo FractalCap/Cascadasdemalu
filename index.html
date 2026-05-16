@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Las Cascadas de Malú | Glamping de Lujo y Santuario Natural</title>
+    <meta name="description" content="Descubre un santuario de descanso intencional. Glamping de lujo diseñado para reconectar con tu esencia en la naturaleza.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        japandi: {
+                            bg: '#F9F8F6',
+                            text: '#2D2A26',
+                            moss: '#556B52',
+                            ochre: '#C49755',
+                            indigo: '#2F3E46',
+                            light: '#EFECE6',
+                            border: '#E5E1D8'
+                        },
+                        google: {
+                            star: '#FBBC04'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    animation: {
+                        'slow-pan': 'pan 25s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        pan: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1) translate(-1%, -2%)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F8F6;
+            color: #2D2A26;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Smooth Fade-in Intersections */
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1), transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .fade-in-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Date Picker Overlay (Hiding native icon) */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Pure CSS Hamburger Morphing */
+        .hamburger-line {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+        .menu-open .line-1 { transform: translateY(8px) rotate(45deg); }
+        .menu-open .line-2 { opacity: 0; }
+        .menu-open .line-3 { transform: translateY(-8px) rotate(-45deg); }
+
+        /* Elegant Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F9F8F6; }
+        ::-webkit-scrollbar-thumb { background: #D5D1C8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C49755; }
+    </style>
+</head>
+<body class="font-sans overflow-x-hidden selection:bg-japandi-ochre/30 selection:text-japandi-text">
+
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-500 ease-in-out py-4">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <a href="#" class="relative z-50 flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full overflow-hidden border border-white/20 shadow-sm transition-transform duration-500 group-hover:scale-105">
+                    <img src="https://i.postimg.cc/wvmMnFzg/malu.jpg" alt="Las Cascadas de Malú Logo" class="w-full h-full object-cover">
+                </div>
+                <span id="nav-title" class="font-serif text-xl font-medium tracking-wide text-white transition-colors duration-500">Las Cascadas de Malú</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#experiencia" class="nav-link text-white/90 hover:text-white text-sm tracking-widest uppercase transition-colors duration-300">Experiencia</a>
+                <a href="#hospedajes" class="nav-link text-white/90 hover:text-white text-sm tracking-widest uppercase transition-colors duration-300">Hospedajes</a>
+                <a href="#experiencias" class="nav-link text-white/90 hover:text-white text-sm tracking-widest uppercase transition-colors duration-300">Reseñas</a>
+                <a href="#reserva" class="px-6 py-2.5 bg-japandi-ochre/90 hover:bg-japandi-ochre text-white text-sm tracking-[0.2em] uppercase rounded-full backdrop-blur-sm transition-all duration-300 shadow-sm">Reservar</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden relative z-50 w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus:outline-none" aria-label="Abrir menú">
+                <div class="hamburger-line line-1 w-6 h-0.5 bg-white transition-colors duration-500"></div>
+                <div class="hamburger-line line-2 w-6 h-0.5 bg-white transition-colors duration-500"></div>
+                <div class="hamburger-line line-3 w-6 h-0.5 bg-white transition-colors duration-500"></div>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-japandi-bg z-40 flex flex-col justify-center items-center translate-x-full transition-transform duration-700 cubic-bezier(0.16, 1, 0.3, 1)">
+            <nav class="flex flex-col items-center gap-8">
+                <a href="#experiencia" class="mobile-link font-serif text-3xl text-japandi-text hover:text-japandi-moss transition-colors">La Experiencia</a>
+                <a href="#hospedajes" class="mobile-link font-serif text-3xl text-japandi-text hover:text-japandi-moss transition-colors">Los Hospedajes</a>
+                <a href="#experiencias" class="mobile-link font-serif text-3xl text-japandi-text hover:text-japandi-moss transition-colors">Experiencias</a>
+                <a href="#faq" class="mobile-link font-serif text-3xl text-japandi-text hover:text-japandi-moss transition-colors">Preguntas Frecuentes</a>
+                <a href="#reserva" class="mobile-link mt-8 px-8 py-4 bg-japandi-ochre text-white tracking-[0.2em] uppercase rounded-full text-sm shadow-md">Consultar Fechas</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="relative h-[95vh] min-h-[600px] w-full flex items-center justify-center overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 z-0 bg-black">
+            <img src="https://i.postimg.cc/gk32f5B6/Captura-de-pantalla-2026-05-16-101034.jpg" 
+                 alt="Bosque y refugio natural" 
+                 class="w-full h-full object-cover opacity-70 animate-slow-pan">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-japandi-bg"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center pt-20 fade-in-element">
+            <span class="text-japandi-ochre font-sans text-xs md:text-sm tracking-[0.3em] uppercase mb-6 drop-shadow-sm font-medium">Un respiro en las alturas</span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white leading-[1.1] mb-8 drop-shadow-lg">
+                Desconecta del ruido.<br>
+                <span class="italic font-light text-white/90">Reconecta con tu esencia.</span>
+            </h1>
+            <p class="font-sans text-white/80 text-lg md:text-xl font-light max-w-2xl mx-auto mb-12 drop-shadow-sm">
+                Un santuario de lujo rústico diseñado para pausar el tiempo, respirar profundo y habitar el presente.
+            </p>
+            <a href="#reserva" class="group relative inline-flex items-center justify-center px-8 py-4 bg-white/10 hover:bg-white text-white hover:text-japandi-text backdrop-blur-md border border-white/30 rounded-full transition-all duration-500 overflow-hidden">
+                <span class="relative z-10 font-sans text-sm tracking-[0.2em] uppercase font-medium">Comenzar el Viaje</span>
+                <i data-lucide="arrow-right" class="relative z-10 ml-3 w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+            </a>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-60 animate-bounce">
+            <span class="text-white text-xs tracking-widest uppercase">Descubrir</span>
+            <i data-lucide="chevron-down" class="text-white w-5 h-5"></i>
+        </div>
+    </section>
+
+    <section id="experiencia" class="py-24 md:py-32 px-6 bg-japandi-bg relative">
+        <div class="max-w-4xl mx-auto text-center fade-in-element">
+            <i data-lucide="leaf" class="w-8 h-8 mx-auto text-japandi-moss/60 mb-8 stroke-[1.5]"></i>
+            <h2 class="font-serif text-3xl md:text-5xl text-japandi-text leading-tight mb-10">
+                El mundo no se detiene, <br class="hidden md:block">
+                <span class="text-japandi-moss italic">pero tú puedes hacerlo.</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 text-left mt-16">
+                <div class="space-y-4 border-l border-japandi-border pl-6">
+                    <h3 class="font-sans text-sm tracking-[0.2em] text-japandi-ochre uppercase">Lo que dejas atrás</h3>
+                    <p class="text-japandi-text/70 font-light leading-relaxed">
+                        Pantallas, notificaciones constantes, la presión del reloj y el agotamiento de una rutina que no te permite respirar con calma ni escuchar tus propios pensamientos.
+                    </p>
+                </div>
+                <div class="space-y-4 border-l border-japandi-moss/30 pl-6 bg-white/50 p-6 rounded-r-2xl">
+                    <h3 class="font-sans text-sm tracking-[0.2em] text-japandi-moss uppercase">Lo que encuentras aquí</h3>
+                    <p class="text-japandi-text/80 font-normal leading-relaxed">
+                        El sonido del viento entre los árboles, el crujir de la madera, amaneceres envueltos en niebla y el lujo silencioso de tener tiempo para no hacer absolutamente nada.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-16 inline-block bg-japandi-light/50 px-6 py-3 rounded-full">
+                <p class="text-sm text-japandi-indigo/80 font-medium tracking-wide">
+                    No somos un destino para turismo de masas. Somos un refugio para la calma intencional.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20 fade-in-element">
+                <h2 class="font-serif text-3xl md:text-4xl text-japandi-text mb-4">El Ritual del Descanso</h2>
+                <p class="text-japandi-text/60 font-light max-w-2xl mx-auto">Una transición fluida desde la fatiga hacia la renovación profunda.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <!-- Line connecting steps (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-10 right-10 h-px bg-japandi-border -translate-y-1/2 z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col items-center text-center bg-white p-8 fade-in-element" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 rounded-full bg-japandi-light flex items-center justify-center text-japandi-moss mb-6 shadow-sm">
+                        <i data-lucide="power-off" class="w-6 h-6 stroke-[1.5]"></i>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3">1. Desconexión Fáctica</h3>
+                    <p class="text-sm text-japandi-text/70 font-light">Llega a tu domo privado. Deja el teléfono a un lado y permite que el silencio natural baje tus revoluciones mentales.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col items-center text-center bg-white p-8 fade-in-element" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 rounded-full bg-japandi-moss flex items-center justify-center text-white mb-6 shadow-md shadow-japandi-moss/20">
+                        <i data-lucide="flame" class="w-6 h-6 stroke-[1.5]"></i>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3">2. Inmersión Sensorial</h3>
+                    <p class="text-sm text-japandi-text/70 font-light">Siente el calor de la fogata, sumérgete en el jacuzzi de piedra al aire libre y respira el aire puro de la montaña.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col items-center text-center bg-white p-8 fade-in-element" style="transition-delay: 0.5s;">
+                    <div class="w-16 h-16 rounded-full bg-japandi-ochre flex items-center justify-center text-white mb-6 shadow-md shadow-japandi-ochre/20">
+                        <i data-lucide="sun" class="w-6 h-6 stroke-[1.5]"></i>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3">3. Renovación Vital</h3>
+                    <p class="text-sm text-japandi-text/70 font-light">Despierta con la luz natural atravesando el bosque. Regresa a casa con claridad, energía y el alma recargada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experiencias" class="py-24 bg-japandi-bg border-y border-japandi-border/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 fade-in-element">
+                <div class="max-w-2xl">
+                    <span class="text-japandi-ochre text-sm tracking-[0.2em] uppercase font-medium block mb-3">Voces del bosque</span>
+                    <h2 class="font-serif text-3xl md:text-4xl text-japandi-text">Historias de quienes ya hicieron una pausa.</h2>
+                </div>
+                <div class="flex items-center gap-2 mt-6 md:mt-0 bg-white px-4 py-2 rounded-full shadow-sm border border-japandi-border">
+                    <span class="font-medium text-lg">4.8</span>
+                    <div class="flex text-google-star">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <span class="text-xs text-japandi-text/50 ml-1">34 reseñas en Google</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Review Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-japandi-border/60 hover:shadow-md transition-shadow fade-in-element">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-[#E57373] text-white flex items-center justify-center font-medium text-lg">M</div>
+                        <div>
+                            <h4 class="font-medium text-sm text-japandi-text">Mercedes Escobar</h4>
+                            <p class="text-xs text-japandi-text/50 flex items-center gap-1">
+                                <i data-lucide="badge-check" class="w-3 h-3 text-blue-500"></i> Local Guide
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex text-google-star mb-3">
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                    </div>
+                    <p class="text-japandi-text/80 text-sm italic font-light leading-relaxed mb-4">"Hermoso lugar nos encanto. Es un lugar para sentirse tranquilos y como reyes. Muy buena atención. Hasta propina dimos por q nos sentimos muy bien y la comida deliciosa."</p>
+                    <span class="text-xs text-japandi-text/40">Hace 2 meses en Google</span>
+                </div>
+
+                <!-- Review Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-japandi-border/60 hover:shadow-md transition-shadow fade-in-element" style="transition-delay: 0.1s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-[#4DB6AC] text-white flex items-center justify-center font-medium text-lg">C</div>
+                        <div>
+                            <h4 class="font-medium text-sm text-japandi-text">Caterine Serna</h4>
+                            <p class="text-xs text-japandi-text/50 flex items-center gap-1">5 reseñas</p>
+                        </div>
+                    </div>
+                    <div class="flex text-google-star mb-3">
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                    </div>
+                    <p class="text-japandi-text/80 text-sm italic font-light leading-relaxed mb-4">"Pasamos el fin de semana allí en el Domo basic, todo 10/10. Son muy amables, la atención del chico que nos ubicó un 100, si buscas un lugar para desconectar, pasarla rico y estar tranquilo, este es super recomendable."</p>
+                    <span class="text-xs text-japandi-text/40">Hace 3 meses en Google</span>
+                </div>
+
+                <!-- Review Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-japandi-border/60 hover:shadow-md transition-shadow fade-in-element" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-[#BA68C8] text-white flex items-center justify-center font-medium text-lg">J</div>
+                        <div class="overflow-hidden">
+                            <h4 class="font-medium text-sm text-japandi-text truncate" title="Jhoany Andres Velasquez Rincon">Jhoany Andres V.</h4>
+                            <p class="text-xs text-japandi-text/50 flex items-center gap-1">
+                                <i data-lucide="badge-check" class="w-3 h-3 text-blue-500"></i> Local Guide
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex text-google-star mb-3">
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                    </div>
+                    <p class="text-japandi-text/80 text-sm italic font-light leading-relaxed mb-4">"Mi esposa y yo pasamos la noche en la duplex eclipse, la cabaña es un espectáculo con la vista que tiene, realmente al sitio no le falta nada, jacuzzi con agua caliente, café ilimitado y la comida fue muy buena."</p>
+                    <span class="text-xs text-japandi-text/40">Hace 9 meses en Google</span>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center fade-in-element">
+                <a href="#" class="inline-flex items-center gap-2 text-sm text-japandi-indigo font-medium hover:text-japandi-ochre transition-colors underline-offset-4 hover:underline">
+                    Ver todas las reseñas de Google <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="hospedajes" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in-element">
+                <h2 class="font-serif text-3xl md:text-5xl text-japandi-text mb-6">Elige tu Hospedaje</h2>
+                <p class="text-japandi-text/60 font-light max-w-2xl mx-auto">Cada espacio ha sido diseñado meticulosamente para ofrecer aislamiento acústico, confort térmico y una vista ininterrumpida a la naturaleza.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Sanctuary Card 1 -->
+                <div class="group rounded-3xl bg-japandi-bg border border-japandi-border overflow-hidden fade-in-element">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://i.postimg.cc/ht4pkFPV/Captura-de-pantalla-2026-05-16-095945.jpg" alt="Glamping xplendor" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-medium text-japandi-moss shadow-sm">
+                            Más Popular
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-serif text-2xl text-japandi-text">Glamping xplendor</h3>
+                        </div>
+                        <p class="text-sm text-japandi-text/70 mb-4 font-light">Estructura geodésica con vista panorámica al bosque y sonido directo de la cascada. Diseño interior minimalista con maderas cálidas.</p>
+                        
+                        <div class="mb-5 inline-flex items-center gap-1.5 bg-japandi-ochre/10 text-japandi-ochre border border-japandi-ochre/20 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i> Plan Todo Incluido (2 Personas)
+                        </div>
+                        
+                        <ul class="space-y-3 mb-8 text-sm text-japandi-text/80">
+                            <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-japandi-moss mt-0.5 shrink-0"></i> <span><strong>Alojamiento:</strong> Domo inmersivo de lujo.</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-japandi-moss mt-0.5 shrink-0"></i> <span><strong>Desayuno y Cena:</strong> Desayuno a elección. Cena incluida (Carne, ensalada, papas y jugo natural).</span></li>
+                            <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-japandi-moss mt-0.5 shrink-0"></i> <span><strong>Ambientación:</strong> Decoración especial y botella de vino.</span></li>
+                        </ul>
+
+                        <div class="bg-japandi-light/50 p-4 rounded-xl border border-japandi-border/50 text-xs text-japandi-text/70 flex flex-col gap-2">
+                            <div class="flex justify-between"><span>Check-in:</span> <span>3:00 PM</span></div>
+                            <div class="flex justify-between"><span>Check-out:</span> <span>12:00 PM</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sanctuary Card 2 -->
+                <div class="group rounded-3xl bg-japandi-bg border border-japandi-border overflow-hidden fade-in-element" style="transition-delay: 0.2s;">
+                    <div class="relative h-72 overflow-hidden">
+                        <img src="https://i.postimg.cc/HnCt3RhR/Captura-de-pantalla-2026-05-16-100012.jpg" alt="Cabaña Alaska" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-serif text-2xl text-japandi-text">Cabaña Alaska</h3>
+                        </div>
+                        <p class="text-sm text-japandi-text/70 mb-6 font-light">Amplia tienda de lona de lujo elevada sobre pilares, ofreciendo la experiencia más auténtica e inmersiva en la naturaleza sin sacrificar comodidades.</p>
+                        
+                        <ul class="space-y-3 mb-8 text-sm text-japandi-text/80">
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-japandi-moss"></i> Cama Queen size viscoelástica</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-japandi-moss"></i> Malla catamarán suspendida entre los árboles</li>
+                            <li class="flex items-center gap-3"><i data-lucide="check" class="w-4 h-4 text-japandi-moss"></i> Estufa de leña interior (Hygge style)</li>
+                        </ul>
+
+                        <div class="bg-japandi-light/50 p-4 rounded-xl border border-japandi-border/50 text-xs text-japandi-text/70 flex flex-col gap-2">
+                            <div class="flex justify-between"><span>Check-in:</span> <span>3:00 PM</span></div>
+                            <div class="flex justify-between"><span>Check-out:</span> <span>12:00 PM</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reserva" class="py-32 relative bg-japandi-indigo text-white">
+        <!-- Abstract background elements -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-12 fade-in-element">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Asegura tu espacio y tiempo.</h2>
+                <p class="text-white/70 font-light">Selecciona tus fechas para iniciar el proceso de reserva de forma exclusiva.</p>
+            </div>
+
+            <!-- 3D Floating Form -->
+            <div class="bg-white text-japandi-text rounded-3xl p-8 md:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.3)] fade-in-element">
+                <form id="booking-form" class="space-y-8" onsubmit="event.preventDefault(); alert('Este es un demo de interfaz. El formulario procesaría la solicitud.');">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        
+                        <!-- Check-in Field -->
+                        <div class="relative group cursor-pointer border-b border-japandi-border pb-2 hover:border-japandi-ochre transition-colors">
+                            <label class="block text-xs text-japandi-text/50 uppercase tracking-widest mb-2">Llegada</label>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="calendar-arrow-down" class="w-5 h-5 text-japandi-moss group-hover:text-japandi-ochre transition-colors"></i>
+                                <!-- Display Text -->
+                                <div id="display-checkin" class="font-medium text-lg pointer-events-none">Seleccionar</div>
+                                <!-- Hidden Native Input -->
+                                <input type="date" id="checkin-date" required class="date-picker-custom text-transparent bg-transparent border-none outline-none absolute inset-0 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Check-out Field -->
+                        <div class="relative group cursor-pointer border-b border-japandi-border pb-2 hover:border-japandi-ochre transition-colors">
+                            <label class="block text-xs text-japandi-text/50 uppercase tracking-widest mb-2">Salida</label>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="calendar-arrow-up" class="w-5 h-5 text-japandi-moss group-hover:text-japandi-ochre transition-colors"></i>
+                                <!-- Display Text -->
+                                <div id="display-checkout" class="font-medium text-lg pointer-events-none">Seleccionar</div>
+                                <!-- Hidden Native Input -->
+                                <input type="date" id="checkout-date" required class="date-picker-custom text-transparent bg-transparent border-none outline-none absolute inset-0 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Guests Field -->
+                        <div class="relative group cursor-pointer border-b border-japandi-border pb-2 md:col-span-2 hover:border-japandi-ochre transition-colors">
+                            <label class="block text-xs text-japandi-text/50 uppercase tracking-widest mb-2">Alojamiento y Huéspedes</label>
+                            <div class="flex items-center gap-3 relative">
+                                <i data-lucide="tent" class="w-5 h-5 text-japandi-moss group-hover:text-japandi-ochre transition-colors"></i>
+                                <select class="w-full bg-transparent font-medium text-lg outline-none cursor-pointer appearance-none">
+                                    <option>Glamping xplendor - 2 Personas</option>
+                                    <option>Cabaña Alaska - 2 Personas</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-japandi-text/50 absolute right-0 pointer-events-none"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <button type="submit" class="w-full bg-japandi-text hover:bg-japandi-moss text-white py-5 rounded-2xl font-sans uppercase tracking-[0.3em] text-sm font-medium transition-all duration-300 shadow-md flex items-center justify-center gap-3 group">
+                            Solicitar Disponibilidad
+                            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                        <p class="text-center text-[10px] text-japandi-text/40 mt-4 tracking-wide">
+                            Al solicitar la disponibilidad, aceptas nuestros <a href="#" class="underline hover:text-japandi-text">Términos y Condiciones</a>. Sin cargos ocultos.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 bg-japandi-bg">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16 fade-in-element">
+                <i data-lucide="message-circle-question" class="w-8 h-8 mx-auto text-japandi-moss/60 mb-6 stroke-[1.5]"></i>
+                <h2 class="font-serif text-3xl md:text-4xl text-japandi-text">Claridad antes del descanso</h2>
+            </div>
+
+            <div class="space-y-4 fade-in-element">
+                <!-- FAQ Item 1 -->
+                <div class="border border-japandi-border rounded-2xl bg-white overflow-hidden faq-item transition-all duration-300">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-medium text-japandi-text text-sm md:text-base">¿Cómo es el clima y qué ropa debo llevar?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-japandi-moss transition-transform duration-300 transform icon"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-japandi-light/20">
+                        <p class="p-6 pt-0 text-sm text-japandi-text/70 font-light leading-relaxed">
+                            Al estar ubicados en la montaña, el clima es templado durante el día (18°C - 22°C) y frío en las noches (8°C - 12°C). Recomendamos traer ropa cómoda en capas, zapatos cerrados para caminar por los senderos y una chaqueta abrigadora para disfrutar de la fogata nocturna.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-japandi-border rounded-2xl bg-white overflow-hidden faq-item transition-all duration-300">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-medium text-japandi-text text-sm md:text-base">¿Ofrecen servicio de alimentación?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-japandi-moss transition-transform duration-300 transform icon"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-japandi-light/20">
+                        <p class="p-6 pt-0 text-sm text-japandi-text/70 font-light leading-relaxed">
+                            Sí, tu tarifa incluye un desayuno artesanal servido directamente en tu santuario. Además, contamos con un menú de cenas rústicas (opcional) que puedes pre-ordenar 24 horas antes de tu llegada. Cada alojamiento cuenta con minibar equipado con bebidas y snacks premium.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-japandi-border rounded-2xl bg-white overflow-hidden faq-item transition-all duration-300">
+                    <button class="faq-btn w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-medium text-japandi-text text-sm md:text-base">¿Puedo llegar en transporte público o vehículo bajo?</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-japandi-moss transition-transform duration-300 transform icon"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-japandi-light/20">
+                        <p class="p-6 pt-0 text-sm text-japandi-text/70 font-light leading-relaxed">
+                            La vía de acceso cuenta con 3 kilómetros de carretera destapada. Automóviles bajos pueden transitar conduciendo con precaución. Si vienes en transporte público hasta el pueblo más cercano, ofrecemos un servicio de transporte privado asociado (costo adicional) para recogerte.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-japandi-text text-white/80 pt-20">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-12 mb-16 text-sm font-light">
+            <!-- Brand Info -->
+            <div>
+                <img src="https://i.postimg.cc/wvmMnFzg/malu.jpg" alt="Logo Malú" class="w-16 h-16 rounded-full border border-white/20 mb-6 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all">
+                <p class="mb-4 text-white/60">Un refugio donde el lujo reside en la tranquilidad, el espacio y el tiempo para ti mismo.</p>
+            </div>
+            
+            <!-- Contact -->
+            <div>
+                <h4 class="text-white font-serif text-lg mb-6 uppercase tracking-widest text-xs">Contacto</h4>
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-japandi-ochre"></i> Vía a la Montaña, Km 15.</li>
+                    <li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-japandi-ochre"></i> +57 (300) 123 4567</li>
+                    <li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-japandi-ochre"></i> reservas@cascadasdemalu.com</li>
+                </ul>
+            </div>
+
+            <!-- Social -->
+            <div>
+                <h4 class="text-white font-serif text-lg mb-6 uppercase tracking-widest text-xs">Redes</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-japandi-ochre hover:border-japandi-ochre transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-japandi-ochre hover:border-japandi-ochre transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sub-footer (Legal Block) -->
+        <div class="border-t border-white/10 py-6 bg-[#23201D]">
+            <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+                <p>© 2026 Las Cascadas de Malú. Todos los derechos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Términos y Condiciones</a>
+                    <a href="#" class="hover:text-white transition-colors">Aviso de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Initialize Icons
+            lucide.createIcons();
+
+            // 2. Intersection Observer for Fade-in animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Stop observing once animated for performance
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-element').forEach(el => {
+                observer.observe(el);
+            });
+
+            // 3. Dynamic Navbar Logic
+            const navbar = document.getElementById('navbar');
+            const navTitle = document.getElementById('nav-title');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileBtnLines = document.querySelectorAll('.hamburger-line');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-japandi-bg/95', 'backdrop-blur-xl', 'shadow-sm', 'border-b', 'border-japandi-border/50');
+                    navTitle.classList.replace('text-white', 'text-japandi-text');
+                    navLinks.forEach(link => {
+                        link.classList.replace('text-white/90', 'text-japandi-text/80');
+                        link.classList.replace('hover:text-white', 'hover:text-japandi-moss');
+                    });
+                    mobileBtnLines.forEach(line => line.classList.replace('bg-white', 'bg-japandi-text'));
+                } else {
+                    navbar.classList.remove('bg-japandi-bg/95', 'backdrop-blur-xl', 'shadow-sm', 'border-b', 'border-japandi-border/50');
+                    navTitle.classList.replace('text-japandi-text', 'text-white');
+                    navLinks.forEach(link => {
+                        link.classList.replace('text-japandi-text/80', 'text-white/90');
+                        link.classList.replace('hover:text-japandi-moss', 'hover:text-white');
+                    });
+                    // Only turn mobile lines white if menu is NOT open
+                    if (!document.getElementById('mobile-menu-btn').classList.contains('menu-open')) {
+                        mobileBtnLines.forEach(line => line.classList.replace('bg-japandi-text', 'bg-white'));
+                    }
+                }
+            });
+
+            // 4. Mobile Menu Logic
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                const isOpen = mobileBtn.classList.contains('menu-open');
+                
+                if (isOpen) {
+                    // Close
+                    mobileBtn.classList.remove('menu-open');
+                    mobileMenu.classList.replace('translate-x-0', 'translate-x-full');
+                    document.body.style.overflow = '';
+                    // Reset hamburger color based on scroll
+                    if (window.scrollY <= 50) {
+                        mobileBtnLines.forEach(line => line.classList.replace('bg-japandi-text', 'bg-white'));
+                    }
+                } else {
+                    // Open
+                    mobileBtn.classList.add('menu-open');
+                    mobileMenu.classList.replace('translate-x-full', 'translate-x-0');
+                    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+                    // Force hamburger to dark color for visibility on overlay
+                    mobileBtnLines.forEach(line => {
+                        line.classList.remove('bg-white');
+                        line.classList.add('bg-japandi-text');
+                    });
+                }
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            mobileMenuLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+            // 5. Smart Booking Calendar Logic
+            const checkinInput = document.getElementById('checkin-date');
+            const checkoutInput = document.getElementById('checkout-date');
+            const displayCheckin = document.getElementById('display-checkin');
+            const displayCheckout = document.getElementById('display-checkout');
+
+            // Formatter: "12 de mayo, 2026"
+            const dateFmt = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            // Set Min Date to Today
+            const today = new Date();
+            const todayStr = today.toISOString().split('T')[0];
+            checkinInput.setAttribute('min', todayStr);
+
+            // Function to add days to a date string
+            function addDays(dateStr, days) {
+                const date = new Date(dateStr + 'T00:00:00'); // Force local timezone interpretation roughly
+                date.setDate(date.getDate() + days);
+                return date.toISOString().split('T')[0];
+            }
+
+            // Function to format standard string to beautiful text
+            function formatText(dateStr) {
+                if(!dateStr) return "Seleccionar";
+                const date = new Date(dateStr + 'T00:00:00');
+                return dateFmt.format(date);
+            }
+
+            // Initialization (Set default checkin to today, checkout to tomorrow)
+            checkinInput.value = todayStr;
+            const tomorrowStr = addDays(todayStr, 1);
+            checkoutInput.value = tomorrowStr;
+            checkoutInput.setAttribute('min', tomorrowStr);
+
+            displayCheckin.textContent = formatText(checkinInput.value);
+            displayCheckout.textContent = formatText(checkoutInput.value);
+
+            // Event Listeners for Dates
+            checkinInput.addEventListener('change', (e) => {
+                const newCheckin = e.target.value;
+                displayCheckin.textContent = formatText(newCheckin);
+                
+                // Enforce minimum checkout to be 1 day after checkin
+                const minCheckout = addDays(newCheckin, 1);
+                checkoutInput.setAttribute('min', minCheckout);
+                
+                // If current checkout is before or equal to checkin, push it forward
+                if(checkoutInput.value <= newCheckin) {
+                    checkoutInput.value = minCheckout;
+                    displayCheckout.textContent = formatText(minCheckout);
+                }
+            });
+
+            checkoutInput.addEventListener('change', (e) => {
+                displayCheckout.textContent = formatText(e.target.value);
+            });
+
+            // 6. FAQ Accordion Logic
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-btn');
+                const content = item.querySelector('.faq-content');
+                const icon = item.querySelector('.icon');
+
+                btn.addEventListener('click', () => {
+                    const isOpen = content.style.maxHeight;
+
+                    // Close all others
+                    faqItems.forEach(otherItem => {
+                        otherItem.querySelector('.faq-content').style.maxHeight = null;
+                        otherItem.querySelector('.icon').classList.remove('rotate-45', 'text-japandi-ochre');
+                        otherItem.classList.remove('border-japandi-ochre/50');
+                    });
+
+                    // If wasn't open, open it
+                    if (!isOpen) {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.classList.add('rotate-45', 'text-japandi-ochre');
+                        item.classList.add('border-japandi-ochre/50');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
